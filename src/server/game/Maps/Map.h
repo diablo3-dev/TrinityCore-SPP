@@ -734,7 +734,7 @@ class TC_GAME_API Map : public GridRefManager<NGridType>
 
         bool IsSpawnGroupActive(uint32 groupId) const;
 
-        // Enable the spawn group, which causes all creatures in it to respawn (unless they have a respawn timer)
+        // Enable the spawn group, respawning eligible members unless they have a respawn timer or are not selected by their pool
         // The force flag can be used to force spawning additional copies even if old copies are still around from a previous spawn
         bool SpawnGroupSpawn(uint32 groupId, bool ignoreRespawn = false, bool force = false, std::vector<WorldObject*>* spawnedObjects = nullptr);
 

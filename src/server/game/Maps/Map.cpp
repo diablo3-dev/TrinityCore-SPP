@@ -2369,6 +2369,10 @@ bool Map::SpawnGroupSpawn(uint32 groupId, bool ignoreRespawn, bool force, std::v
 
     for (SpawnData const* data : toSpawn)
     {
+        // Respect the pool's selection, just as when loading a grid.
+        if (data->poolId && !GetPoolData().IsSpawnedObject(data->type, data->spawnId))
+            continue;
+
         // don't spawn if the current map difficulty is not used by the spawn
         if (std::find(data->spawnDifficulties.begin(), data->spawnDifficulties.end(), GetDifficultyID()) == data->spawnDifficulties.end())
             continue;

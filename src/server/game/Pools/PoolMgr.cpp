@@ -359,7 +359,8 @@ void PoolGroup<Creature>::Spawn1Object(SpawnedPoolData& spawns, PoolObject* obj)
     {
         // Spawn if necessary (loaded grids only)
         // We use spawn coords to spawn
-        if (spawns.GetMap()->IsGridLoaded(data->spawnPoint))
+        // Keep the pool selection, but defer creation until its spawn group is active.
+        if (spawns.GetMap()->IsGridLoaded(data->spawnPoint) && spawns.GetMap()->IsSpawnGroupActive(data->spawnGroupData->groupId))
             Creature::CreateCreatureFromDB(obj->guid, spawns.GetMap());
     }
 }
@@ -372,7 +373,8 @@ void PoolGroup<GameObject>::Spawn1Object(SpawnedPoolData& spawns, PoolObject* ob
     {
         // Spawn if necessary (loaded grids only)
         // We use current coords to unspawn, not spawn coords since creature can have changed grid
-        if (spawns.GetMap()->IsGridLoaded(data->spawnPoint))
+        // Keep the pool selection, but defer creation until its spawn group is active.
+        if (spawns.GetMap()->IsGridLoaded(data->spawnPoint) && spawns.GetMap()->IsSpawnGroupActive(data->spawnGroupData->groupId))
             if (GameObject* go = GameObject::CreateGameObjectFromDB(obj->guid, spawns.GetMap(), false))
                 if (go->isSpawnedByDefault())
                     if (!spawns.GetMap()->AddToMap(go))
